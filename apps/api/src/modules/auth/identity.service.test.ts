@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createDatabase } from "@vyasen/database";
 import { PlatformMigrationProvider } from "@vyasen/database/migrations";
-import { config } from "../../config";
+import type { AppConfig } from "../../config";
 import {
   EmailProvider,
   SmsProvider,
@@ -23,6 +23,32 @@ import { AuthService } from "./auth.service";
 import { identityRepository } from "./identity.repository";
 import { buildApp } from "../../app";
 import type { SessionMetadata } from "./auth.repository";
+
+const testConfig: AppConfig = {
+  appName: "Vyasen",
+  apiHost: "127.0.0.1",
+  apiPort: 4000,
+  apiPublicOrigin: "http://localhost:4000",
+  authCodeHashSecret: "test-code-secret-value-longer-than-32-characters",
+  authRateLimitSecret: "test-rate-secret-value-longer-than-32-characters",
+  authStateSecret: "test-state-secret-value-longer-than-32-characters",
+  databaseUrl:
+    process.env.DATABASE_URL ??
+    "postgres://test:test@127.0.0.1:5432/vyasen_test",
+  googleClientId: null,
+  googleClientSecret: null,
+  googleRedirectUri: "http://localhost:4000/api/v1/auth/google/callback",
+  nodeEnv: "test",
+  oauthStateCookieName: "vyasen_google_oauth",
+  sessionCookieDomain: undefined,
+  sessionCookieName: "vyasen_session",
+  sessionCookieSameSite: "lax",
+  sessionCookieSecure: false,
+  smtp: null,
+  sms: null,
+  trustProxy: false,
+  webOrigins: ["http://localhost:3000"],
+};
 
 test("Argon2id password hashes use random salts and reject wrong passwords", async () => {
   const a = await encodePassword("a secure password");
@@ -74,7 +100,7 @@ test(
   "fresh database: password proof, SMS, contact/link separation, sessions and replay",
   { skip: !process.env.RUN_IDENTITY_DATABASE_TESTS },
   async () => {
-    const base = new URL(config.databaseUrl);
+    const base = new URL(testConfig.databaseUrl);
     assert.ok(
       ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname),
       "Only local test database creation is allowed.",
@@ -104,7 +130,7 @@ test(
       );
       const email = new Email();
       const sms = new Sms();
-      const service = new IdentityService(db, config, email, sms);
+      const service = new IdentityService(db, testConfig, email, sms);
       const metadata: SessionMetadata = {
         ipAddress: "127.0.0.1",
         userAgent: "Test",
@@ -195,7 +221,7 @@ test(
           "=",
           hashRateLimitKey(
             expiringSignup.destination,
-            config.authCodeHashSecret,
+            testConfig.authCodeHashSecret,
           ),
         )
         .execute();
@@ -377,7 +403,7 @@ test(
       )!;
       const fallbackService = new IdentityService(
         db,
-        { ...config, smtp: null },
+        { ...testConfig, smtp: null },
         email,
         sms,
       );
@@ -397,7 +423,7 @@ test(
       const disabledGoogle = new IdentityService(
         db,
         {
-          ...config,
+          ...testConfig,
           smtp: null,
           googleClientId: null,
           googleClientSecret: null,
@@ -437,7 +463,7 @@ test(
         }
       })();
       await assert.rejects(
-        new IdentityService(db, config, failingEmail, sms).issue(
+        new IdentityService(db, testConfig, failingEmail, sms).issue(
           {
             channel: "email",
             purpose: "sign_in",
@@ -456,7 +482,7 @@ test(
           "=",
           hashRateLimitKey(
             "delivery-failure@example.test",
-            config.authCodeHashSecret,
+            testConfig.authCodeHashSecret,
           ),
         )
         .executeTakeFirstOrThrow();
@@ -501,7 +527,7 @@ test(
       );
       const disabled = new IdentityService(
         db,
-        config,
+        testConfig,
         email,
         new SmsProvider(null),
       );
@@ -518,14 +544,14 @@ test(
       );
       const auth = new AuthService({
         db,
-        config,
+        config: testConfig,
         emailProvider: email,
         googleProvider: null,
       });
       const google = new Google();
       const googleAuth = new AuthService({
         db,
-        config: { ...config, googleClientId: "test-client" },
+        config: { ...testConfig, googleClientId: "test-client" },
         emailProvider: email,
         googleProvider: google,
       });
@@ -625,7 +651,7 @@ test(
           const provider = new Google();
           const linkingAuth = new AuthService({
             db: db!,
-            config: { ...config, googleClientId: "test-client" },
+            config: { ...testConfig, googleClientId: "test-client" },
             emailProvider: email,
             googleProvider: provider,
           });
@@ -882,11 +908,11 @@ test(
         code: "rate_limited",
       });
       const app = await buildApp(
-        { ...config, databaseUrl: base.toString(), nodeEnv: "test" },
+        { ...testConfig, databaseUrl: base.toString(), nodeEnv: "test" },
         { email, sms },
       );
       try {
-        const headers = { origin: config.webOrigins[0] };
+        const headers = { origin: testConfig.webOrigins[0] };
         const login = await app.inject({
           method: "POST",
           url: "/api/v1/auth/password/sessions",
