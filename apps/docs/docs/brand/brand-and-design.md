@@ -5,10 +5,10 @@ description: The existing Vyasen visual reference and design choices used by the
 
 # Brand and design
 
-The Project Hub reuses the app's available Vyasen icon and follows the existing
-platform's dark/light surface, border, and accent-led visual direction. The web
-app's source icon is `apps/web/public/static/app-icon.jpg`; the docs build uses
-the same image as its identity mark.
+The Project Hub and native app use the canonical assets in
+`packages/branding/assets/`. The web app consumes generated local SVG logos and
+theme-aware favicons from `apps/web/public/branding/`; Docusaurus uses its
+native light/dark navbar logo configuration and generated favicon assets.
 
 ## Project Hub interface
 
@@ -22,8 +22,7 @@ the same image as its identity mark.
 
 ## Brand guide status
 
-The repository currently provides an app icon and implemented UI tokens, but
-does not include a complete published brand manual. Do not treat this page as a
-formal specification of logo variants, typography, accessibility-approved
-brand colors, or marketing usage. Those can be documented when maintainers
-confirm them.
+See the centralized brand package README and supplied guidelines for asset
+locations, token usage, synchronization, external platform artwork, and known
+limitations. The exported wordmark uses outlined Inter rather than the approved
+Manrope typography; no approved Manrope artwork or local font was supplied.

@@ -1,0 +1,13 @@
+{
+  "name": "@vyasen/branding",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./colors": "./assets/guidelines/colors.json",
+    "./tokens.css": "./assets/guidelines/design-tokens.css",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs"
+  }
+}

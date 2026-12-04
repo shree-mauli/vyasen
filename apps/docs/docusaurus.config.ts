@@ -7,6 +7,7 @@ const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const organizationName = process.env.DOCS_GITHUB_ORG ?? "vyasen-org";
 const projectName = process.env.DOCS_GITHUB_REPO ?? "vyasen";
 const repositoryUrl = `https://github.com/${organizationName}/${projectName}`;
+const siteUrl = process.env.DOCS_URL ?? "https://docs.vyasen.com";
 const configuredBasePath = (process.env.DOCS_BASE_URL ?? "/").replace(
   /^\/+|\/+$/g,
   "",
@@ -15,10 +16,37 @@ const baseUrl = configuredBasePath ? `/${configuredBasePath}/` : "/";
 
 const config: Config = {
   title: process.env.DOCS_SITE_NAME ?? "Vyasen Project Hub",
-  tagline: "The vision, architecture, and community behind Vyasen",
-  favicon: "img/app-icon.jpg",
-  url: process.env.DOCS_URL ?? "https://docs.vyasen.com",
+  tagline: "One Platform. Connected Education.",
+  favicon: "branding/platform/favicons/light/favicon.ico",
+  url: siteUrl,
   baseUrl,
+  headTags: [
+    {
+      tagName: "link",
+      attributes: {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: `${baseUrl}branding/platform/favicons/light/favicon.svg`,
+        media: "(prefers-color-scheme: light)",
+      },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: `${baseUrl}branding/platform/favicons/dark/favicon.svg`,
+        media: "(prefers-color-scheme: dark)",
+      },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "apple-touch-icon",
+        href: `${baseUrl}branding/platform/pwa/light/apple-touch-icon.png`,
+      },
+    },
+  ],
   organizationName,
   projectName,
   deploymentBranch: "main",
@@ -70,11 +98,22 @@ const config: Config = {
       disableSwitch: false,
       respectPrefersColorScheme: true,
     },
+    metadata: [
+      {
+        property: "og:image",
+        content: new URL(
+          `${baseUrl}branding/logos/sizes/light/vyasen-400.png`,
+          siteUrl,
+        ).toString(),
+      },
+      { property: "og:image:alt", content: "Vyasen brand symbol" },
+      { name: "twitter:card", content: "summary" },
+    ],
     navbar: {
-      title: "Vyasen",
       logo: {
         alt: "Vyasen",
-        src: "img/app-icon.jpg",
+        src: "branding/logos/horizontal/vyasen-light-transparent.svg",
+        srcDark: "branding/logos/horizontal/vyasen-dark-transparent.svg",
       },
       items: [
         {

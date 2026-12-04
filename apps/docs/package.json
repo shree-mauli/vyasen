@@ -2,11 +2,11 @@
   "name": "@vyasen/docs",
   "private": true,
   "scripts": {
-    "build": "docusaurus build",
+    "build": "node ../../packages/branding/scripts/sync-assets.mjs --target docs && docusaurus build",
     "clear": "docusaurus clear",
-    "dev": "docusaurus start",
+    "dev": "node ../../packages/branding/scripts/sync-assets.mjs --target docs && docusaurus start",
     "lint": "tsc --noEmit",
-    "start": "docusaurus start",
+    "start": "node ../../packages/branding/scripts/sync-assets.mjs --target docs && docusaurus start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -15,6 +15,7 @@
     "@docusaurus/theme-mermaid": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@vyasen/branding": "workspace:*",
     "@mermaid-js/layout-elk": "^0.1.9",
     "@mdx-js/react": "^3.1.1",
     "clsx": "^2.1.1",
