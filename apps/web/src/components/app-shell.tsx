@@ -9,7 +9,6 @@ import {
 } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  GraduationCap,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -34,6 +33,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/brand-logo";
 import {
   Tooltip,
   TooltipContent,
@@ -92,33 +92,40 @@ function SidebarContents({
         } ${!horizontal ? "w-full" : ""}`}
       >
         <span
-          className={`flex min-w-0 items-center gap-2 ${
+          className={`flex min-w-0 ${
+            appName === "Vyasen" && !horizontal && !collapsed
+              ? "flex-col items-start gap-0"
+              : "items-center gap-2"
+          } ${
             collapsed
               ? "group-hover/sidebar:invisible group-focus-within/sidebar:invisible"
               : ""
           }`}
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
-            {collapsed && !horizontal ? (
-              <span className="text-2xl font-bold leading-none">
-                {String.fromCodePoint(
-                  appName.codePointAt(0) ?? 0,
-                ).toUpperCase()}
-              </span>
-            ) : (
-              <GraduationCap size={22} />
-            )}
-          </span>
+          <BrandLogo
+            variant={
+              collapsed && !horizontal
+                ? "symbol"
+                : appName === "Vyasen"
+                  ? "horizontal"
+                  : "symbol"
+            }
+            alt={appName === "Vyasen" ? undefined : ""}
+            className={
+              collapsed && !horizontal
+                ? "size-9 shrink-0"
+                : appName === "Vyasen"
+                  ? "h-7 w-auto max-w-[132px] shrink-0"
+                  : "size-9 shrink-0"
+            }
+          />
           {(!collapsed || horizontal) && (
             <span className="min-w-0">
-              <span className="block truncate text-sm font-bold tracking-tight">
-                <img
-                  src="/static/app-icon.jpg"
-                  alt={appName}
-                  className="h-6 w-6 mr-2 inline-block"
-                />{" "}
-                {appName}
-              </span>
+              {appName !== "Vyasen" && (
+                <span className="block truncate text-sm font-bold tracking-tight">
+                  {appName}
+                </span>
+              )}
               {!horizontal && (hiddenMode || canToggleCollapsed) && (
                 <span className="block text-xs text-muted-foreground">
                   Institution workspace

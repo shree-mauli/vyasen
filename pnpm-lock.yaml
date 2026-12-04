@@ -284,6 +284,9 @@ importers:
       '@mermaid-js/layout-elk':
         specifier: ^0.1.9
         version: 0.1.9(mermaid@11.17.2)
+      '@vyasen/branding':
+        specifier: workspace:*
+        version: link:../../packages/branding
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -388,6 +391,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^5.0.2
         version: 5.2.0(supports-color@8.1.1)(vite@7.3.7(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+      '@vyasen/branding':
+        specifier: workspace:*
+        version: link:../../packages/branding
       tailwindcss:
         specifier: ^4.1.13
         version: 4.3.3
@@ -397,6 +403,8 @@ importers:
       vite:
         specifier: ^7.1.7
         version: 7.3.7(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
+
+  packages/branding: {}
 
   packages/config: {}
 

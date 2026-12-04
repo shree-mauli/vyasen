@@ -1,12 +1,13 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, GraduationCap, Mail, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/brand-logo";
 import { IdentityForm } from "./identity-form";
 import { appName } from "@/lib/app-config";
 import { ApiError, apiBaseUrl } from "@/lib/api-client";
@@ -553,12 +554,20 @@ export function AuthModal({
           {step === "email" ? (
             <>
               <div className="mb-6 flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-xl bg-accent text-accent-foreground">
-                  <GraduationCap size={20} />
-                </span>
-                <span className="text-lg font-bold tracking-tight">
-                  {appName}
-                </span>
+                <BrandLogo
+                  variant={appName === "Vyasen" ? "horizontal" : "symbol"}
+                  alt={appName === "Vyasen" ? undefined : ""}
+                  className={
+                    appName === "Vyasen"
+                      ? "h-8 w-auto max-w-36"
+                      : "size-9 shrink-0"
+                  }
+                />
+                {appName !== "Vyasen" && (
+                  <span className="text-lg font-bold tracking-tight">
+                    {appName}
+                  </span>
+                )}
               </div>
               <Dialog.Title className="text-xl font-semibold tracking-tight">
                 Welcome to {appName}

@@ -1,5 +1,17 @@
 # Vyasen
 
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="./packages/branding/assets/social/github/readme-dark.svg"
+  />
+  <img
+    src="./packages/branding/assets/social/github/readme-light.svg"
+    alt="Vyasen — One Platform. Connected Education."
+    width="100%"
+  />
+</picture>
+
 The Vyasen monorepo uses pnpm workspaces and Turborepo. The web app uses
 React 19, TanStack Router and Query; the API uses Fastify 5 and Kysely with
 PostgreSQL.
@@ -37,10 +49,17 @@ apps/
   web/              React, Vite, TanStack Router and Query
   docs/             Static Docusaurus project hub and documentation
 packages/
+  branding/         Canonical brand assets, design tokens, and sync tooling
   config/           Reserved for shared configuration
   contracts/        Shared Zod contracts and TypeScript types
   database/         Kysely client and versioned PostgreSQL migrations
 ```
+
+Canonical brand assets and usage notes live in
+[`packages/branding`](./packages/branding/README.md). Run
+`pnpm branding:sync` to regenerate the app and documentation runtime asset
+copies; both applications also synchronize their assets before `dev` and
+`build`.
 
 The deployment name defaults to **Vyasen**. Set `VITE_APP_NAME` for the web
 application and `APP_NAME` for the API to customize customer-facing branding;

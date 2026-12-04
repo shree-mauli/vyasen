@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@vyasen/branding/tokens.css";
 @import "./accessibility/focus-visibility.css";
 
 @theme inline {
@@ -686,7 +687,11 @@ a {
       color-mix(in srgb, var(--accent) 3%, transparent) 0%,
       color-mix(in srgb, var(--accent) 6%, transparent) 100%
     );
-    color: color-mix(in srgb, var(--foreground) 68%, var(--muted-foreground) 32%);
+    color: color-mix(
+      in srgb,
+      var(--foreground) 68%,
+      var(--muted-foreground) 32%
+    );
     transition:
       background 180ms ease,
       box-shadow 180ms ease,

@@ -5,7 +5,20 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
+    "apps/web#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../packages/branding/assets/**",
+        "../../packages/branding/scripts/**"
+      ],
+      "outputs": ["dist/**"]
+    },
     "apps/docs#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../packages/branding/assets/**",
+        "../../packages/branding/scripts/**"
+      ],
       "outputs": ["build/**"]
     },
     "dev": {

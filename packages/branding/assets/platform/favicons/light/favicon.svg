@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><title>Vyasen symbol light</title><rect width="64" height="64" fill="#FFFFFF"/><svg x="6.399999999999999" y="6.399999999999999" width="51.2" height="51.2" viewBox="150 130 480 480"><defs>
+<linearGradient id="ring" x1="180" y1="220" x2="590" y2="540" gradientUnits="userSpaceOnUse"><stop stop-color="#10B981"/><stop offset=".28" stop-color="#14B8A6"/><stop offset=".56" stop-color="#0891B2"/><stop offset=".8" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="back" x1="490" y1="247" x2="365" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#67E8F9"/><stop offset=".2" stop-color="#2563EB"/><stop offset=".52" stop-color="#4338CA"/><stop offset=".8" stop-color="#312E81"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="left" x1="260" y1="260" x2="430" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#047857"/><stop offset=".32" stop-color="#10B981"/><stop offset=".7" stop-color="#0891B2"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+<linearGradient id="fold" x1="270" y1="240" x2="432" y2="454" gradientUnits="userSpaceOnUse"><stop stop-color="#5EEAD4"/><stop offset=".42" stop-color="#14B8A6"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="right" x1="482" y1="247" x2="420" y2="443" gradientUnits="userSpaceOnUse"><stop stop-color="#67E8F9"/><stop offset=".48" stop-color="#38BDF8"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+</defs>
+<!-- continuous outer arc, with the sole free endpoint at upper left -->
+<path d="M 257,214 A 204,207 0 1 1 187,332 C 201,278 231,250 270,250" fill="none" stroke="url(#ring)" stroke-width="20" stroke-linecap="round"/>
+<!-- rear ribbon -->
+<path d="M 267,264 C 295,257 319,278 335,311 L 390,414 L 441,273 C 454,247 482,238 502,252 C 521,264 527,279 518,298 L 430,476 C 414,510 373,514 353,478 L 264,286 C 256,272 248,268 237,273 Z" fill="url(#back)"/>
+<path d="M 390,384 L 441,273 C 454,247 482,238 502,252 C 516,261 522,272 522,281 C 508,260 492,269 479,291 L 417,430 C 405,423 398,406 390,384 Z" fill="url(#right)"/>
+<!-- front ribbon -->
+<path d="M 237,273 C 251,251 293,246 320,264 C 336,275 344,291 355,316 L 415,433 C 425,448 440,446 452,430 C 441,458 420,465 395,453 C 352,434 318,399 295,351 L 267,287 C 259,273 250,269 237,273 Z" fill="url(#left)"/>
+<path d="M 221,264 C 246,237 286,233 315,250 C 333,260 342,279 354,304 L 415,432 C 425,448 441,445 452,430 C 440,457 420,462 399,451 C 378,440 363,420 349,393 L 294,291 C 280,264 251,254 221,264 Z" fill="url(#fold)"/>
+</svg></svg>

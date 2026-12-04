@@ -1,3 +1,5 @@
+@import "@vyasen/branding/tokens.css";
+
 :root {
   --ifm-color-primary: #4ea8c7;
   --ifm-color-primary-dark: #3799bc;
@@ -54,9 +56,10 @@ body {
 
 .navbar__logo {
   height: 2rem;
-  width: 2rem;
-  border-radius: 0.6rem;
-  object-fit: cover;
+  width: auto;
+  max-width: 9rem;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .navbar__title {
