@@ -53,7 +53,8 @@ function RootLayout() {
   const authSessionQuery = useAuthSessionQuery();
   const authenticated = Boolean(authSessionQuery.data?.user);
   const loginRequested = searchParams.get("login") === "1";
-  const loginOpen = loginRequested && !authenticated;
+  const popupMode = Boolean(searchParams.get("google_popup"));
+  const loginOpen = loginRequested && !authenticated && !popupMode;
   const autoOneTapAttempted = useRef(false);
   // Track whether we have already attempted Google One Tap as state so the
   // value participates in the render cycle without reading a ref during render
@@ -224,7 +225,17 @@ function RootLayout() {
 
   return (
     <>
-      <Outlet />
+      {popupMode ? (
+        <main className="grid min-h-screen place-items-center p-6 text-center">
+          <p role="status" className="text-sm text-muted-foreground">
+            {authenticated
+              ? "Google sign-in complete. This window will close shortly."
+              : "Completing Google sign-in…"}
+          </p>
+        </main>
+      ) : (
+        <Outlet />
+      )}
       <Suspense fallback={null}>
         <AuthModal
           open={loginOpen}

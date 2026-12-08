@@ -26,7 +26,6 @@ import {
   googleOAuthPopupChannelName,
   googleOAuthPopupMessageType,
   googleOAuthPopupName,
-  googleOAuthPopupStorageKey,
 } from "@/services/auth/google-oauth-popup";
 
 const emailSchema = z.object({
@@ -225,6 +224,7 @@ export function AuthModal({
     if (hasPromptedGoogleRef.current === nonce) return;
 
     let active = true;
+    let credentialSubmitted = false;
     const initializeGoogle = () => {
       if (!active || !window.google) return;
       hasPromptedGoogleRef.current = nonce;
@@ -232,7 +232,8 @@ export function AuthModal({
         client_id: clientId,
         nonce,
         callback: (response) => {
-          if (!active) return;
+          if (!active || credentialSubmitted || !response.credential) return;
+          credentialSubmitted = true;
           googleSignInMutation.mutate(
             { credential: response.credential },
             {
@@ -377,9 +378,12 @@ export function AuthModal({
   function continueWithGoogle() {
     if (!googleReady) return;
     const popupId = createGoogleOAuthPopupId();
-    const returnTo =
-      window.location.pathname + window.location.search + window.location.hash;
-    const parameters = new URLSearchParams({ returnTo });
+    const returnTo = new URL(window.location.href);
+    returnTo.searchParams.set("google_popup", popupId);
+    const parameters = new URLSearchParams({
+      returnTo: returnTo.pathname + returnTo.search + returnTo.hash,
+      origin: window.location.origin,
+    });
     const popup = window.open(
       "",
       googleOAuthPopupName,
@@ -388,16 +392,6 @@ export function AuthModal({
     if (!popup) {
       setFeedback(
         "Your browser blocked the Google sign-in window. Allow pop-ups and try again.",
-      );
-      return;
-    }
-
-    try {
-      popup.sessionStorage.setItem(googleOAuthPopupStorageKey, popupId);
-    } catch {
-      popup.close();
-      setFeedback(
-        "Unable to prepare the Google sign-in window. Please try again.",
       );
       return;
     }
@@ -505,7 +499,9 @@ export function AuthModal({
 
     googlePopupPollRef.current = window.setInterval(() => {
       if (googlePopupRef.current !== popup) return;
-      if (Date.now() - startedAt > 9 * 60 * 1000) {
+      const manuallyClosed = popup.closed;
+      const timedOut = Date.now() - startedAt > 9 * 60 * 1000;
+      if (manuallyClosed || timedOut) {
         if (googlePopupPollRef.current !== null) {
           window.clearInterval(googlePopupPollRef.current);
           googlePopupPollRef.current = null;
@@ -519,7 +515,11 @@ export function AuthModal({
         googlePopupRef.current = null;
         popup.close();
         setGoogleOAuthPending(false);
-        setFeedback("Google sign-in timed out. Please try again.");
+        setFeedback(
+          manuallyClosed
+            ? "Google sign-in window was closed. Please try again."
+            : "Google sign-in timed out. Please try again.",
+        );
         return;
       }
     }, 1000);
