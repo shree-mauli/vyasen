@@ -45,6 +45,10 @@ test("automatic One Tap submits a delayed credential once", async ({
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect.poll(() => submissions).toBe(1);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Continue with Google" }),
+  ).toBeEnabled();
 });
 
 test("modal One Tap ignores duplicate credential callbacks", async ({

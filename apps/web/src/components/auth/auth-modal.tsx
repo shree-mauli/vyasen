@@ -82,10 +82,12 @@ export function AuthModal({
   onOpenChange,
   notice,
   open,
+  suppressOneTap = false,
 }: {
   onOpenChange: (open: boolean) => void;
   notice?: string;
   open: boolean;
+  suppressOneTap?: boolean;
 }) {
   const [step, setStep] = useState<AuthStep>("email");
   const [email, setEmail] = useState("");
@@ -220,7 +222,8 @@ export function AuthModal({
   useEffect(() => {
     const clientId = googleNonceQuery.data?.clientId;
     const nonce = googleNonceQuery.data?.nonce;
-    if (!open || step !== "email" || !clientId || !nonce) return;
+    if (!open || suppressOneTap || step !== "email" || !clientId || !nonce)
+      return;
     if (hasPromptedGoogleRef.current === nonce) return;
 
     let active = true;
@@ -292,6 +295,7 @@ export function AuthModal({
     handleOpenChange,
     open,
     queryClient,
+    suppressOneTap,
     step,
   ]);
 

@@ -73,7 +73,7 @@ function RootLayout() {
   const notice =
     authResult === "link-required"
       ? "This Google account matches an existing sign-in. Sign in with that method before linking Google."
-      : authResult === "google-failed"
+      : authResult === "google-failed" || authResult === "one-tap-failed"
         ? "Google sign-in could not be completed. Please try again."
         : undefined;
 
@@ -159,7 +159,7 @@ function RootLayout() {
                   search: (previous) => ({
                     ...previous,
                     login: 1,
-                    auth: "google-failed",
+                    auth: "one-tap-failed",
                   }),
                   hash: currentLocation.hash,
                   replace: true,
@@ -239,6 +239,7 @@ function RootLayout() {
       <Suspense fallback={null}>
         <AuthModal
           open={loginOpen}
+          suppressOneTap={authResult === "one-tap-failed"}
           notice={notice}
           onOpenChange={handleAuthModalOpenChange}
         />
