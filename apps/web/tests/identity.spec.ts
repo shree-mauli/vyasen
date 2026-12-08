@@ -168,7 +168,16 @@ test("Google OAuth popup returns to its opener origin and synchronizes the sessi
   await page.context().route("**/api/v1/auth/session", (route) =>
     authenticated
       ? route.fulfill({
-          json: { user: { id: "google-user", email: "google@example.test" } },
+          json: {
+            user: {
+              id: "00000000-0000-4000-8000-000000000001",
+              email: "google@example.test",
+              emailVerifiedAt: null,
+              name: null,
+              image: null,
+              createdAt: "2026-01-01T00:00:00.000Z",
+            },
+          },
         })
       : route.fulfill({
           status: 401,
@@ -215,7 +224,7 @@ test("Google OAuth popup returns to its opener origin and synchronizes the sessi
   await page.getByRole("button", { name: "Continue with Google" }).click();
   const popup = await popupPromise;
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(popup).toBeClosed();
+  await expect.poll(() => popup.isClosed()).toBe(true);
 });
 
 for (const bobMethod of ["email", "password", "sms"] as const) {

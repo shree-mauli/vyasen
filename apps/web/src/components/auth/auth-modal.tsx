@@ -240,7 +240,6 @@ export function AuthModal({
               onSuccess: () => handleOpenChange(false),
               onError: (error) => {
                 setFeedback(readableError(error));
-                hasPromptedGoogleRef.current = null;
                 void queryClient.invalidateQueries({
                   queryKey: authKeys.googleNonce(),
                 });
@@ -279,6 +278,11 @@ export function AuthModal({
 
     return () => {
       active = false;
+      // Strict Mode runs setup, cleanup, then setup again. If this prompt has
+      // not delivered a credential, let the replacement effect initialize it.
+      if (!credentialSubmitted && hasPromptedGoogleRef.current === nonce) {
+        hasPromptedGoogleRef.current = null;
+      }
       script?.removeEventListener("load", initializeGoogle);
       script?.removeEventListener("error", handleGoogleScriptError);
     };
